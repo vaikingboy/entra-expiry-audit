@@ -1,0 +1,54 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "entra-expiry-audit"
+dynamic = ["version"]
+description = "Find expired and expiring Microsoft Entra ID app secrets, certificates and SAML signing certificates."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "vaikingboy" }]
+keywords = ["azure", "entra-id", "azure-ad", "saml", "certificates", "secrets", "microsoft-graph", "security"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: System Administrators",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Systems Administration",
+    "Topic :: Security",
+]
+dependencies = [
+    "requests>=2.31",
+    "azure-identity>=1.15",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.scripts]
+entra-expiry-audit = "entra_expiry_audit.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/vaikingboy/entra-expiry-audit"
+Issues = "https://github.com/vaikingboy/entra-expiry-audit/issues"
+
+[tool.hatch.version]
+path = "src/entra_expiry_audit/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/entra_expiry_audit"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
